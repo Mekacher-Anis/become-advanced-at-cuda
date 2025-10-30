@@ -10,6 +10,7 @@
 #include <math.h>
 
 #define TILE_SIZE 16
+#define TOLERANCE 1e-2
 
 // Helper macro for CUDA error checking
 #define CUDA_CHECK(call) \
@@ -97,7 +98,7 @@ bool verifyResult(const float *A, const float *B, const float *C,
             for (int k = 0; k < K; k++) {
                 sum += A[i * K + k] * B[k * N + j];
             }
-            if (fabs(C[i * N + j] - sum) > 1e-2) {
+            if (fabs(C[i * N + j] - sum) > TOLERANCE) {
                 return false;
             }
         }

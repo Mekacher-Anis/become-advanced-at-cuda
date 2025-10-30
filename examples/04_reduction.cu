@@ -8,6 +8,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#define TOLERANCE 1e-2
+
 #define CUDA_CHECK(call) \
     do { \
         cudaError_t error = call; \
@@ -167,7 +169,7 @@ int main(void) {
     printf("GPU result: %.2f\n", gpu_result);
     printf("Error: %.2e\n", fabs(gpu_result - cpu_result));
     
-    if (fabs(gpu_result - cpu_result) < 1e-2) {
+    if (fabs(gpu_result - cpu_result) < TOLERANCE) {
         printf("Test PASSED!\n");
     } else {
         printf("Test FAILED!\n");

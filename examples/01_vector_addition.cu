@@ -8,6 +8,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// Tolerance for floating point comparison
+#define EPSILON 1e-5
+
 // CUDA kernel for vector addition
 __global__ void vectorAdd(const float *a, const float *b, float *c, int n) {
     // Calculate global thread ID
@@ -75,7 +78,7 @@ int main(void) {
     
     // Verify result
     for (int i = 0; i < n; i++) {
-        if (fabs(h_c[i] - (h_a[i] + h_b[i])) > 1e-5) {
+        if (fabs(h_c[i] - (h_a[i] + h_b[i])) > EPSILON) {
             fprintf(stderr, "Result verification failed at element %d!\n", i);
             exit(1);
         }
