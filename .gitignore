@@ -74,3 +74,6 @@ Makefile.cmake
 # Nsight
 *.nsys-rep
 *.ncu-rep
+
+# CodeQL
+_codeql_detected_source_root
