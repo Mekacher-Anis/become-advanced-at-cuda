@@ -39,3 +39,38 @@
 
 # debug information files
 *.dwo
+
+# Build directories
+build/
+cmake-build-*/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile.cmake
+*.cmake
+
+# CUDA specific
+*.i
+*.ii
+*.gpu
+*.ptx
+*.cubin
+*.fatbin
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Profiling
+*.nvvp
+*.qdrep
+*.sqlite
+
+# Nsight
+*.nsys-rep
+*.ncu-rep
